@@ -1,0 +1,74 @@
+{
+  "datum": "2026-12-02",
+  "stand": "Mi 02.12.2026, 08:15 Uhr (Europe/Berlin) · für Uwe Rosenkranz",
+  "summe_eur": 127800,
+  "summe_label": "127.800 €",
+  "top": [
+    {
+      "rang": 1,
+      "titel": "Q-Hebel (`u = Q(s − 1/2)`)",
+      "kategorie": "eigen",
+      "wert_eur": 8700,
+      "wert_label": "8.700 €",
+      "url": null
+    },
+    {
+      "rang": 2,
+      "titel": "RF-409: designtes Protein aktiviert defekte Insulinrezeptoren (Sci. Transl. Med., 27.11.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 11600,
+      "wert_label": "11.600 €",
+      "url": "https://medicalxpress.com/news/2026-11-artificial-protein-faulty-insulin-receptors.html"
+    },
+    {
+      "rang": 3,
+      "titel": "Ethereum Foundation: PQAI #0 – Ethereum post-quanten/post-KI (23.11.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 11000,
+      "wert_label": "11.000 €",
+      "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
+    },
+    {
+      "rang": 4,
+      "titel": "RH, Lean-zertifiziert (21.11.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 9300,
+      "wert_label": "9.300 €",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    },
+    {
+      "rang": 5,
+      "titel": "GRH für Dirichlet-L-Funktionen, Lean-zertifiziert (24.11.2026)",
+      "kategorie": "fremd",
+      "wert_eur": 8700,
+      "wert_label": "8.700 €",
+      "url": "https://math.mit.edu/~drew/grh/"
+    },
+    {
+      "rang": 6,
+      "titel": "Riemann- und Lean-Monitoring",
+      "kategorie": "eigene Auswertung fremder Quelle",
+      "wert_eur": 8000,
+      "wert_label": "8.000 €",
+      "url": null
+    },
+    {
+      "rang": 7,
+      "titel": "Weil-Positivitätskriterium (Lean-Formalisierung)",
+      "kategorie": "fremd",
+      "wert_eur": 7300,
+      "wert_label": "7.300 €",
+      "url": "https://lefttosolve.com/p/RiemannHypothesis.weil_positivity_criterion"
+    },
+    {
+      "rang": 8,
+      "titel": "AxiomMath/erh-totally-real",
+      "kategorie": "fremd",
+      "wert_eur": 7300,
+      "wert_label": "7.300 €",
+      "url": "https://github.com/AxiomMath/erh-totally-real"
+    }
+  ],
+  "vault_note": "Lernen/Mathe-Prof/Grenznutzen/2026-12-02",
+  "limiter": "Interne Verrechnungseinheit (Score × 1.000 €), keine Marktpreise. Platz 1 per Uwes Festlegung, Wert unverändert. Vollständige Notiz im Vault: Lernen/Mathe-Prof/Grenznutzen/2026-12-02"
+}

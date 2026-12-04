@@ -209,3 +209,64 @@
 @media (prefers-reduced-motion: reduce) {
   .collab-pulse { animation: none !important; }
 }
+
+/* Grenznutzen list inside the Zusammenarbeit panel. Does not restyle the cluster. */
+.collab-grenznutzen {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--collab-line);
+  border-radius: 8px;
+  background: #221C16;
+}
+
+.collab-grenznutzen h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--collab-gold);
+  font-family: Palatino, "Palatino Linotype", "Times New Roman", serif;
+}
+
+.collab-grenznutzen .gn-stand,
+.collab-grenznutzen .gn-sum,
+.collab-grenznutzen .gn-limiter,
+.collab-grenznutzen a {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--collab-muted);
+}
+
+.collab-grenznutzen .gn-sum {
+  color: var(--collab-ink);
+  font-weight: 700;
+  margin: 4px 0 8px;
+}
+
+.collab-grenznutzen ol {
+  margin: 0 0 8px;
+  padding-left: 1.4em;
+}
+
+.collab-grenznutzen li {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--collab-ink);
+  margin: 0 0 4px;
+}
+
+.collab-grenznutzen .gn-eur {
+  color: var(--collab-gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.collab-grenznutzen a {
+  color: #79C7FF;
+  text-decoration: underline;
+}
+
+.collab-grenznutzen .gn-limiter {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}

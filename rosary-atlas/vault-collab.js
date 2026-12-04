@@ -2,7 +2,7 @@
    Static snapshot only. No secrets. No real-person names. */
 (function () {
   "use strict";
-  window.VAULT_COLLAB_VERSION = "2026-11-23";
+  window.VAULT_COLLAB_VERSION = "2026-12-01";
 
   var NS = "http://www.w3.org/2000/svg";
   var XLINK = "http://www.w3.org/1999/xlink";
@@ -537,6 +537,88 @@
     });
   }
 
+
+  function renderGrenznutzen(root, data) {
+    var old = root.querySelector(".collab-grenznutzen");
+    if (old) old.remove();
+    if (!data || !data.top || !data.top.length) return;
+    var box = document.createElement("section");
+    box.className = "collab-grenznutzen";
+    box.setAttribute("aria-label", "Grenznutzen-Rangliste");
+
+    var h3 = document.createElement("h3");
+    textNode("Grenznutzen-Rangliste", h3);
+    box.appendChild(h3);
+
+    if (data.datum || data.stand) {
+      var stand = document.createElement("p");
+      stand.className = "gn-stand";
+      textNode("Stand " + (data.datum || "") + (data.stand ? " · " + data.stand : ""), stand);
+      box.appendChild(stand);
+    }
+
+    var sum = document.createElement("p");
+    sum.className = "gn-sum";
+    textNode("Summe " + (data.summe_label || ""), sum);
+    box.appendChild(sum);
+
+    var ol = document.createElement("ol");
+    data.top.forEach(function (item) {
+      var li = document.createElement("li");
+      li.value = item.rang;
+      var title = item.titel || "";
+      if (item.url) {
+        var a = document.createElement("a");
+        a.href = item.url;
+        a.rel = "noopener noreferrer";
+        a.target = "_blank";
+        textNode(title, a);
+        li.appendChild(a);
+      } else {
+        textNode(title, li);
+      }
+      if (item.wert_label) {
+        var sp = document.createElement("span");
+        sp.className = "gn-eur";
+        textNode(" · " + item.wert_label, sp);
+        li.appendChild(sp);
+      }
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+
+    if (data.vault_note) {
+      var note = document.createElement("p");
+      note.className = "gn-stand";
+      textNode("Vault-Notiz: " + data.vault_note, note);
+      box.appendChild(note);
+    }
+    if (data.limiter) {
+      var lim = document.createElement("p");
+      lim.className = "gn-limiter";
+      textNode(data.limiter, lim);
+      box.appendChild(lim);
+    }
+
+    var after = root.querySelector(".collab-note");
+    var stage = root.querySelector(".collab-stage");
+    if (after && after.nextSibling) root.insertBefore(box, after.nextSibling);
+    else if (stage) root.insertBefore(box, stage);
+    else root.appendChild(box);
+  }
+
+  function loadGrenznutzen(root) {
+    var paths = ["./grenznutzen.json", "/rosary-atlas/grenznutzen.json"];
+    function tryFetch(i) {
+      if (i >= paths.length) return;
+      fetch(paths[i], { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (data) { renderGrenznutzen(root, data); })
+        .catch(function () { tryFetch(i + 1); });
+    }
+    tryFetch(0);
+  }
+
   function placeRoot() {
     var existing = document.getElementById("collab-root");
     if (existing) return existing;
@@ -579,6 +661,7 @@
     var root = placeRoot();
     root.classList.add("collab-root");
     renderCluster(root, data);
+    loadGrenznutzen(root);
     addToolbarToggle(root);
     if (!reduced) startAnim();
     var tries = 0;
