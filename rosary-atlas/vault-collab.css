@@ -363,6 +363,16 @@
   max-height: calc(100% - 24px);
 }
 
+/* Collapsed start state: only the title bar with the "Größer" button. */
+.collab-floating:not(.is-expanded) {
+  width: min(420px, calc(100% - 24px));
+  max-height: none;
+  overflow: visible;
+}
+.collab-floating:not(.is-expanded) > :not(.collab-head) { display: none; }
+.collab-floating:not(.is-expanded) .collab-head { margin: 0; padding-bottom: 0; }
+.collab-floating:not(.is-expanded) .collab-head h2 { font-size: 15px; line-height: 1.25; margin: 0; }
+
 .collab-page-block {
   margin: 0 0 1.25rem;
   width: 100%;

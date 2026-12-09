@@ -31,27 +31,28 @@
   var ebeneFilter = "";
 
   var AVATAR_BY_ID = {
-    "GB-RDIR": "./avatars/avatar-rdir.svg",
-    "GB-REGIE": "./avatars/avatar-regie.svg",
-    "GB-MATHE": "./avatars/avatar-agent.svg",
-    "GB-FIDELIO": "./avatars/avatar-fidelio.svg",
-    "GB-ARCHY": "./avatars/avatar-archy.svg",
-    "GB-DATEN": "./avatars/avatar-daten.svg",
-    "GB-BUECHER": "./avatars/avatar-buecher.svg",
+    "GB-RDIR": "./avatars/figur-rdir.webp",
+    "GB-REGIE": "./avatars/avatar-regie-figur.webp",
+    "GB-MATHE": "./avatars/figur-mathe.webp",
+    "GB-FIDELIO": "./avatars/avatar-fidelio-figur.webp",
+    "GB-ARCHY": "./avatars/avatar-archy-figur.webp",
+    "GB-DATEN": "./avatars/avatar-daten-figur.webp",
+    "GB-BUECHER": "./avatars/figur-buecher.webp",
     "GB-MARVIN": "./avatars/Marvin-ROSARYX.jpg",
-    "GB-DOC": "./avatars/avatar-doc.svg",
-    "MT-ERN": "./avatars/avatar-ernaehrung.svg",
-    "MT-BEW": "./avatars/avatar-bewegung.svg",
-    "MT-SCHLAF": "./avatars/avatar-schlaf.svg",
-    "MT-EVI": "./avatars/avatar-evidenz.svg",
-    "MT-AF": "./avatars/avatar-mediteam.svg",
-    "AF-KULT": "./avatars/avatar-techbio.svg",
+    "GB-DOC": "./avatars/figur-doc.webp",
+    "MT-ERN": "./avatars/figur-ernaehrung.webp",
+    "MT-BEW": "./avatars/figur-bewegung.webp",
+    "MT-SCHLAF": "./avatars/figur-schlaf.webp",
+    "MT-EVI": "./avatars/figur-mediteam.webp",
+    "MT-AF": "./avatars/figur-alphafold.webp",
+    "AF-KULT": "./avatars/figur-alphafold.webp",
     "SC-06": "./avatars/avatar-sc06.svg",
-    "WW-COCKPIT": "./avatars/avatar-cockpit.svg",
+    "WW-COCKPIT": "./avatars/figur-cockpit.webp",
     "VERCEL": "./avatars/avatar-tech.svg",
-    "UWE": "./avatars/avatar-person.svg",
+    "UWE": "./avatars/wappen-uwe.webp",
+    "GEM-SWARM": "./avatars/figur-gemini-schwarm.webp",
     "GSM": "./avatars/avatar-hermes.svg",
-    "GB-COS": "./avatars/avatar-leitung.svg",
+    "GB-COS": "./avatars/figur-cos.webp",
     "RS2": "./avatars/avatar-scout.svg",
     "HERMES-COS": "./avatars/avatar-hermes-2.svg",
     "ESG": "./avatars/avatar-uebersicht.svg",
@@ -168,7 +169,7 @@
 
   function publicAvatar(src) {
     if (!src) return null;
-    if (src.indexOf("avatar-cockpit.svg") >= 0) return "./avatars/avatar-cockpit.svg";
+    if (src.indexOf("avatar-cockpit.svg") >= 0) return "./avatars/figur-cockpit.webp";
     if (src.indexOf("/workspace/") === 0) return null;
     return src;
   }
@@ -176,18 +177,27 @@
   var ROSARY2_GIF = "./avatars/rosary2-wedelt-256.gif";
   var ROSARY2_STILL = "./avatars/rosary2-still-256.png";
   var ROSARY2_ALT = "Avatar von Rosary2, dem Mathe-Watchdog, mit wedelndem Schwanz";
+  /* Animated avatars: GIF in motion, PNG still for prefers-reduced-motion and small uses. */
+  var ANIM_BY_ID = {
+    "SC-06": { gif: ROSARY2_GIF, still: ROSARY2_STILL, alt: ROSARY2_ALT },
+    "SW-DIR": { gif: "./avatars/gem-dirigent.gif", still: "./avatars/gem-dirigent.png", alt: "Avatar des Dirigenten im Gemini-Schwarm: Figur im Frack mit Taktstock" },
+    "SW-SHOT": { gif: "./avatars/gem-shot-zerleger.gif", still: "./avatars/gem-shot-zerleger.png", alt: "Avatar des Shot-Zerlegers: Figur mit Filmstreifen und goldener Schere" },
+    "SW-ACTION": { gif: "./avatars/gem-action-autor.gif", still: "./avatars/gem-action-autor.png", alt: "Avatar des Action-Autors: Figur mit Federkiel und Bordeaux-Limousine" },
+    "SW-QC": { gif: "./avatars/gem-qc-gutachter.gif", still: "./avatars/gem-qc-gutachter.png", alt: "Avatar des QC-Gutachters: Figur mit Lupe und Prüfsiegel" }
+  };
 
   function avatarOf(agent) {
-    if (agent.id === "SC-06" && reduced) return ROSARY2_STILL;
+    if (ANIM_BY_ID[agent.id]) return ANIM_BY_ID[agent.id].still;
     var given = publicAvatar(agent.avatar);
     if (given) return given;
     if (AVATAR_BY_ID[agent.id]) return AVATAR_BY_ID[agent.id];
     var kind = String(agent.kind || "");
     var eb = ebeneOf(agent);
     if (isRoot(agent) || kind.indexOf("Mensch") >= 0) return "./avatars/avatar-person.svg";
-    if (kind.indexOf("Scout") >= 0 || kind.indexOf("scout") >= 0) return "./avatars/avatar-scout.svg";
-    if (kind.indexOf("Dirigent") >= 0) return "./avatars/avatar-dirigent.svg";
-    if (kind.indexOf("Excellenz") >= 0) return "./avatars/avatar-exzellenz.svg";
+    var hermes = eb.indexOf("Hermes") >= 0;
+    if (kind.indexOf("Scout") >= 0 || kind.indexOf("scout") >= 0) return hermes ? "./avatars/figur-hermes-scout.webp" : "./avatars/avatar-scout.svg";
+    if (kind.indexOf("Dirigent") >= 0) return "./avatars/figur-hermes-dirigent.webp";
+    if (kind.indexOf("Excellenz") >= 0) return "./avatars/figur-hermes-excellenz.webp";
     if (agent.cluster === "mediteam" || kind.indexOf("subagent") >= 0) return "./avatars/avatar-mediteam.svg";
     if (kind.indexOf("Loop") >= 0 || kind.indexOf("Trigger") >= 0) return "./avatars/avatar-koordination.svg";
     if (eb.indexOf("Gemini") >= 0) return "./avatars/avatar-pilot.svg";
@@ -203,15 +213,15 @@
     return 50;
   }
 
-  function rosary2Picture(px) {
+  function animPicture(entry, px) {
     var xhtml = "http://www.w3.org/1999/xhtml";
     var pic = document.createElementNS(xhtml, "picture");
     var source = document.createElementNS(xhtml, "source");
-    source.setAttribute("srcset", ROSARY2_STILL);
+    source.setAttribute("srcset", entry.still);
     source.setAttribute("media", "(prefers-reduced-motion: reduce)");
     var img = document.createElementNS(xhtml, "img");
-    img.setAttribute("src", ROSARY2_GIF);
-    img.setAttribute("alt", ROSARY2_ALT);
+    img.setAttribute("src", reduced ? entry.still : entry.gif);
+    img.setAttribute("alt", entry.alt);
     img.setAttribute("width", String(px));
     img.setAttribute("height", String(px));
     img.style.width = "100%";
@@ -224,14 +234,14 @@
     return pic;
   }
 
-  function appendRosary2(parent, size) {
+  function appendAnim(parent, size, entry) {
     var fo = el("foreignObject", {
       x: -size / 2,
       y: -size / 2,
       width: size,
       height: size
     }, parent);
-    fo.appendChild(rosary2Picture(size));
+    fo.appendChild(animPicture(entry, size));
   }
 
   function pathD(x1, y1, x2, y2, bowK) {
@@ -383,9 +393,7 @@
       return ids[ix.from] && ids[ix.to];
     });
     var map = byId(agents);
-    if (root.classList.contains("collab-floating") && window.innerWidth >= 960) {
-      root.classList.add("is-expanded");
-    }
+    /* Start collapsed (smaller). Uwe expands it with the "Größer" button. */
 
     var head = document.createElement("div");
     head.className = "collab-head";
@@ -682,8 +690,8 @@
           repeatCount: "indefinite"
         }, glow);
       }
-      if (agent.id === "SC-06") {
-        appendRosary2(g, size);
+      if (ANIM_BY_ID[agent.id]) {
+        appendAnim(g, size, ANIM_BY_ID[agent.id]);
       } else {
         var clipId = "collab-clip-" + String(agent.id).replace(/[^A-Za-z0-9_-]/g, "_");
         var cp = el("clipPath", { id: clipId, clipPathUnits: "userSpaceOnUse" }, defs);
@@ -768,8 +776,8 @@
         lastCl = cl;
       }
       var li = document.createElement("li");
-      if (agent.id === "SC-06") {
-        li.appendChild(rosary2Picture(32));
+      if (ANIM_BY_ID[agent.id]) {
+        li.appendChild(animPicture(ANIM_BY_ID[agent.id], 32));
       } else {
         var img = document.createElement("img");
         img.src = avatarOf(agent);
@@ -931,10 +939,10 @@
       var tid = graphNodeId(b.vaultId, b.label);
       if (sid == null || tid == null) return;
       var path = el("path", { fill: "none", stroke: "none" }, svg);
-      var img = el("image", { href: a.avatar, width: 20, height: 20 }, svg);
+      var img = el("image", { href: avatarOf(a), width: 20, height: 20 }, svg);
       overlayState.items.push({
         path: path, img: img, s: sid, t: tid, tpos: (i * 0.2) % 1,
-        speed: 0.0004, href: a.avatar
+        speed: 0.0004, href: avatarOf(a)
       });
     });
   }
