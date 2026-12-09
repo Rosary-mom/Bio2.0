@@ -3,6 +3,7 @@
   "framework": null,
   "installCommand": "npm install --ignore-scripts",
   "buildCommand": "npm run vercel-build",
+  "ignoreCommand": "git log -1 --pretty=%B | grep -q '\\[skip vercel\\]'",
   "crons": [
     {
       "path": "/api/waitlist?admin=retention",

@@ -7,9 +7,13 @@
   --collab-gold: #F0C14B;
   --collab-line: #8A6A22;
   --collab-wach: #3DDC84;
+  --collab-offen: #F0C14B;
   --collab-schlaf: #8A8678;
+  --collab-geplant: #9A8F78;
   --collab-handoff: #79C7FF;
   --collab-watch: #F0C14B;
+  --collab-loop: #D7B4FF;
+  --collab-trigger: #E07A3D;
   --collab-border: #D4AF37;
 }
 
@@ -68,6 +72,44 @@
   color: var(--collab-gold);
 }
 
+.collab-klang {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+  background: transparent;
+  border: 2px solid var(--collab-line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.collab-klang[aria-pressed="true"] {
+  background: var(--collab-gold);
+  color: #1A1611;
+  border-color: #FFF8E8;
+}
+
+.collab-klang:focus-visible,
+.collab-filter:focus-visible,
+.collab-toggle:focus-visible {
+  outline: 3px solid #FFF8E8;
+  outline-offset: 2px;
+}
+
+.collab-node {
+  cursor: pointer;
+}
+
+.collab-node:focus {
+  outline: none;
+}
+
+.collab-node:focus-visible {
+  outline: 3px solid #F0C14B;
+  outline-offset: 3px;
+}
+
 .collab-stage {
   width: 100%;
   overflow: auto;
@@ -80,8 +122,47 @@
   display: block;
   width: 100%;
   height: auto;
-  min-height: 860px;
+  min-height: 0;
   max-height: none;
+}
+
+.collab-count {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+}
+
+.collab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+
+.collab-filter {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+  background: transparent;
+  border: 2px solid var(--collab-line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.collab-filter[aria-pressed="true"] {
+  background: var(--collab-gold);
+  color: #1A1611;
+  border-color: #FFF8E8;
+}
+
+.collab-hint {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--collab-muted);
 }
 
 .collab-legend {
@@ -111,9 +192,37 @@
 }
 
 .collab-swatch.wach { background: var(--collab-wach); }
+.collab-swatch.offen { background: var(--collab-offen); }
 .collab-swatch.schlaf { background: var(--collab-schlaf); }
+.collab-swatch.geplant {
+  background: transparent;
+  border: 2px dashed var(--collab-geplant);
+  opacity: 0.9;
+}
 .collab-swatch.handoff { background: var(--collab-handoff); border-radius: 3px; }
 .collab-swatch.watch { background: var(--collab-watch); border-radius: 3px; }
+.collab-swatch.link { background: var(--collab-line); border-radius: 3px; }
+.collab-swatch.loop {
+  background: transparent;
+  border: 2px dashed var(--collab-loop);
+  border-radius: 3px;
+}
+.collab-swatch.ersetzt {
+  background: transparent;
+  border: 2px dotted #A38A5C;
+  border-radius: 3px;
+}
+.collab-swatch.kante-geplant {
+  background: transparent;
+  border: 2px dashed var(--collab-geplant);
+  border-radius: 3px;
+  opacity: 0.75;
+}
+.collab-swatch.trigger {
+  background: transparent;
+  border: 2px dashed var(--collab-trigger);
+  border-radius: 3px;
+}
 .collab-swatch.sub { background: #6EA8C9; }
 .collab-swatch.scout { background: #3D7A4A; }
 
@@ -136,12 +245,21 @@
   min-height: 36px;
 }
 
-.collab-list img {
+.collab-list img,
+.collab-list picture {
   width: 32px;
   height: 32px;
   border-radius: 50%;
   flex: 0 0 32px;
   background: #2C2520;
+}
+
+.collab-list picture img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: block;
+  object-fit: cover;
 }
 
 .collab-pill {
@@ -156,7 +274,68 @@
 }
 
 .collab-pill.wach { color: var(--collab-wach); }
-.collab-pill.schlaf { color: var(--collab-schlaf); }
+.collab-pill.offen { color: var(--collab-offen); }
+.collab-pill.schlaf { color: #A6A294; }
+.collab-pill.geplant { color: #ABA18C; border-style: dashed; }
+
+.collab-band {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--collab-gold);
+}
+
+.collab-band.sub {
+  margin-top: 2px;
+  font-weight: 600;
+  color: var(--collab-muted);
+}
+
+.collab-rels {
+  margin-top: 12px;
+}
+
+.collab-rels summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--collab-gold);
+}
+
+.collab-rels ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.collab-rels li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--collab-ink);
+}
+
+.collab-kind {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #C79B3A;
+}
+
+.collab-kind.handoff { color: var(--collab-handoff); }
+.collab-kind.watch { color: var(--collab-watch); }
+.collab-kind.loop { color: var(--collab-loop); }
+.collab-kind.geplant { color: #ABA18C; }
+.collab-kind.ersetzt { color: #BA9E6A; }
+.collab-kind.trigger { color: #ED884C; }
 
 .collab-overlay {
   position: absolute;
@@ -180,7 +359,7 @@
 }
 
 .collab-floating.is-expanded {
-  width: min(920px, calc(100% - 24px));
+  width: min(1120px, calc(100% - 24px));
   max-height: calc(100% - 24px);
 }
 
@@ -269,4 +448,75 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.35;
+}
+
+.collab-grenznutzen .gn-optional {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border: 1px solid #5e35b1;
+  border-left: 6px solid #5e35b1;
+  border-radius: 6px;
+  background: #2a1840;
+  color: #e1bee7;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.collab-grenznutzen .gn-olabel {
+  display: inline-block;
+  background: #5e35b1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.collab-grenznutzen .gn-optional-hint {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #D497DE;
+  line-height: 1.35;
+}
+
+.collab-grenznutzen .gn-ergaenzung {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border: 1px solid #9c4a2b;
+  border-left: 6px solid #9c4a2b;
+  border-radius: 6px;
+  background: #3a241c;
+  color: #f0d4c8;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.collab-grenznutzen .gn-elabel {
+  display: inline-block;
+  background: #8C4327;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.collab-grenznutzen .gn-ergaenzung-hint {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #e8c8b8;
+  line-height: 1.35;
+  font-style: italic;
+}
+
+.collab-grenznutzen .gn-ergaenzung a {
+  color: #f0d4c8;
 }

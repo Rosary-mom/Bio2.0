@@ -1,468 +1,1303 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-09",
   "timezone": "Europe/Berlin",
-  "title": "Zusammenarbeit",
-  "note": "Statischer Snapshot vom 30.11.2026 (Europe/Berlin). Mathe-Prof (GB-MATHE) ergänzt, direkt unter Uwe. MT-EVI und die nicht geweckten Rollen auf „schläft“. Keine Klarnamen außer Uwe, keine Schlüssel, keine Gesundheitsdaten.",
+  "title": "KI-Netzwerk Rosary – Zusammenarbeit (ENTWURF)",
+  "note": "ENTWURF des Chief of Staff. Gleiches Format wie window.TEAM_SNAPSHOT im ROSARY-ATLAS Vault-Graph. Nicht eingebaut. Klarnamen und Avatare der Agenten laut Uwe (09.12.), keine Schlüssel, keine Gesundheitsdaten. Design: Bordeaux-Glut ist das offizielle Design für alle Bots, Agenten und Subagenten, auch RKW-Cockpit und Dschungelbuch-Bereich (Uwe, 09.12.2026); siehe Designnotiz _Design-Bordeaux-Glut.",
   "agents": [
     {
+      "id": "UWE",
+      "label": "Archbishop Dr. (h.c.mult.) Uwe A. E. Rosenkranz, MA, DD",
+      "role": "Inhaber und Entscheider; gibt Aufträge und Freigaben (Rosary Ministries International, Rosary Health, RosaryParish)",
+      "kind": "Mensch",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Leitung/Koordination",
+      "ebene": "Inhaber"
+    },
+    {
       "id": "GB-RDIR",
-      "label": "Regiedirektor",
-      "role": "Koordination",
+      "label": "Grok Regiedirektor",
+      "role": "Verteilung: Aufgaben, Übergaben, Status (Arbeitsteilung laut Uwe, 09.12.). Oberste zentrale Koordination; Freigaben für GPU/Zugänge. Im Cockpit als GB-RDIR (wach)",
       "kind": "agent",
       "status": "wach",
-      "avatar": "./avatars/avatar-rdir.svg",
+      "avatar": null,
       "vaultId": "Koordination/Grok-Regiedirektor.md",
-      "cluster": "leitung"
+      "cluster": "leitung",
+      "ebene": "Grok-Bot-Ebene"
     },
     {
       "id": "GB-REGIE",
       "label": "Regie",
-      "role": "Team-Koordination",
+      "role": "Filmarbeit (Arbeitsteilung laut Uwe, 09.12.); bisher auch Kurse (Moodle), Shop-Produkte, Clips, Organigramm-App, Wochenbericht (M4). Im Cockpit als GB-REGIE (wach). Nutzt Grok Imagine für die Shot-Arbeit, ohne eigene GPU",
       "kind": "agent",
       "status": "wach",
-      "avatar": "./avatars/avatar-regie.svg",
+      "avatar": null,
       "vaultId": "Koordination/Regie.md",
-      "cluster": "leitung"
+      "cluster": "leitung",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GB-COS",
+      "label": "Chief of Staff",
+      "role": "Netzwerk-Karte (grafische Gestaltung, Einbau in interne Organigramme) plus Aufbau der Gemini-Schwärme und Antigravity (Arbeitsteilung laut Uwe, 09.12.); ab 14.12. wöchentlicher Agent-Search-Bericht",
+      "kind": "agent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "leitung",
+      "ebene": "Grok-Bot-Ebene"
     },
     {
       "id": "GB-MATHE",
       "label": "Mathe-Prof",
-      "role": "Mathe-Digest, Einordnung nach Grenznutzen / Q-Hebel",
+      "role": "Mathematik/Grenznutzen (werktägliche Rangliste), Arbeitshefte und Wissensbasis; entwickelt sich zum F&D-Hirten (Forschung und Entwicklung); Evidenzprüfung",
       "kind": "bot",
       "status": "wach",
-      "avatar": "./avatars/avatar-agent.svg",
-      "vaultId": "Koordination/Mathe-Prof.md",
-      "cluster": "leitung"
-    },
-    {
-      "id": "GB-FIDELIO",
-      "label": "Fidelio",
-      "role": "Musik und Ton",
-      "kind": "bot",
-      "status": "wach",
-      "avatar": "./avatars/avatar-fidelio.svg",
-      "vaultId": "Koordination/Fidelio.md",
-      "cluster": "team"
-    },
-    {
-      "id": "GB-ARCHY",
-      "label": "ARCHY",
-      "role": "Bildung und Quellen",
-      "kind": "bot",
-      "status": "wach",
-      "avatar": "./avatars/avatar-archy.svg",
-      "vaultId": "Koordination/ARCHY.md",
-      "cluster": "team"
-    },
-    {
-      "id": "GB-DATEN",
-      "label": "Daten-Scout",
-      "role": "Datenanalysen",
-      "kind": "scout",
-      "status": "wach",
-      "avatar": "./avatars/avatar-daten.svg",
-      "vaultId": "Koordination/Daten-Scout.md",
-      "cluster": "team"
-    },
-    {
-      "id": "GB-BUECHER",
-      "label": "Bücher-Scout",
-      "role": "Lese-Impulse",
-      "kind": "scout",
-      "status": "wach",
-      "avatar": "./avatars/avatar-buecher.svg",
-      "vaultId": "Koordination/Buecher-Scout.md",
-      "cluster": "team"
-    },
-    {
-      "id": "GB-MARVIN",
-      "label": "Marvin",
-      "role": "Raumfahrt-Robo-Bot",
-      "kind": "bot",
-      "status": "wach",
-      "avatar": "./avatars/Marvin-ROSARYX.jpg",
-      "vaultId": "Koordination/Marvin.md",
-      "cluster": "team"
-    },
-    {
-      "id": "GB-DOC",
-      "label": "DOC",
-      "role": "MediTeam-Koordination",
-      "kind": "agent",
-      "status": "wach",
-      "avatar": "./avatars/avatar-doc.svg",
-      "vaultId": "MediTeam/DOC.md",
-      "cluster": "mediteam"
-    },
-    {
-      "id": "MT-ERN",
-      "label": "Ernährung",
-      "role": "MediTeam",
-      "kind": "subagent",
-      "status": "wach",
-      "avatar": "./avatars/avatar-ernaehrung.svg",
-      "vaultId": "MediTeam/Ernaehrung.md",
-      "cluster": "mediteam"
-    },
-    {
-      "id": "MT-BEW",
-      "label": "Bewegung & Gelenke",
-      "role": "MediTeam",
-      "kind": "subagent",
-      "status": "wach",
-      "avatar": "./avatars/avatar-bewegung.svg",
-      "vaultId": "MediTeam/Bewegung-Gelenke.md",
-      "cluster": "mediteam"
-    },
-    {
-      "id": "MT-SCHLAF",
-      "label": "Schlaf",
-      "role": "MediTeam",
-      "kind": "subagent",
-      "status": "wach",
-      "avatar": "./avatars/avatar-schlaf.svg",
-      "vaultId": "MediTeam/Schlaf.md",
-      "cluster": "mediteam"
-    },
-    {
-      "id": "MT-EVI",
-      "label": "Evidenzprüfer",
-      "role": "Evidenzprüfer · nur auf Uwes Go",
-      "kind": "subagent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-evidenz.svg",
-      "vaultId": "MediTeam/Evidenzpruefer.md",
-      "cluster": "mediteam"
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "team",
+      "ebene": "Grok-Bot-Ebene"
     },
     {
       "id": "SC-06",
-      "label": "SC-06",
-      "role": "Routinen-Wachhund",
+      "label": "SC-06 • Rosary2 · Watchdog",
+      "role": "Watchdog, befördert am 09.12. (neue Skills). Im Organigramm vom 09.11. stand „Sicherheitsstelle“. Ein Knoten für SC-06 und Rosary2 (Entscheidung Uwe, 09.12.); Rechner: PC-3 (Porzellanladen) laut SC-06-Heartbeat-Daten, wach, mit Heartbeat. Arbeitet mit der Vercel-App und besonders mit Mathe-Prof. Bisher: Wachhund/Prüfer: Prüfaufträge, Evidenz- und Sicherheitsprüfungen, Internet-Scans nach neuen Ansätzen; ersetzt Daten-Scout; arbeitet eng mit Mathe-Prof",
       "kind": "scout",
       "status": "wach",
-      "avatar": "./avatars/avatar-sc06.svg",
-      "vaultId": "Scouts/SC-06.md",
-      "cluster": "watch"
-    },
-    {
-      "id": "M4",
-      "label": "M4",
-      "role": "Briefing",
-      "kind": "briefing",
-      "status": "wach",
-      "avatar": "./avatars/avatar-m4.svg",
-      "vaultId": "Karten/M4.md",
-      "cluster": "briefing"
-    },
-    {
-      "id": "WW-COCKPIT",
-      "label": "Cockpit",
-      "role": "Cockpit L1",
-      "kind": "agent",
-      "status": "wach",
-      "avatar": "./avatars/avatar-cockpit.svg",
-      "vaultId": "Wegweiser/Cockpit.md",
-      "cluster": "wegweiser"
-    },
-    {
-      "id": "WW-DSCHUNGEL",
-      "label": "Dschungelbuch",
-      "role": "Zentraler Wegweiser",
-      "kind": "agent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-dschungelbuch.svg",
-      "vaultId": "Wegweiser/Dschungelbuch.md",
-      "cluster": "wegweiser"
-    },
-    {
-      "id": "WW-BALOO",
-      "label": "Baloo",
-      "role": "Weiser Führer",
-      "kind": "agent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-baloo.svg",
-      "vaultId": "Wegweiser/Baloo.md",
-      "cluster": "wegweiser"
-    },
-    {
-      "id": "WW-MOGLI",
-      "label": "Mogli",
-      "role": "Navigator",
-      "kind": "agent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-mogli.svg",
-      "vaultId": "Wegweiser/Mogli.md",
-      "cluster": "wegweiser"
-    },
-    {
-      "id": "WW-MONIE",
-      "label": "Monie",
-      "role": "Kapitalflüsse",
-      "kind": "agent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-monie.svg",
-      "vaultId": "Wegweiser/Monie.md",
-      "cluster": "wegweiser"
-    },
-    {
-      "id": "WW-EDU",
-      "label": "EDUCATION",
-      "role": "Wissensamplifikation",
-      "kind": "agent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-education.svg",
-      "vaultId": "Wegweiser/EDUCATION.md",
-      "cluster": "wegweiser"
-    },
-    {
-      "id": "WW-OPTI",
-      "label": "Opti-Steer",
-      "role": "Prozessoptimierung",
-      "kind": "agent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-optisteer.svg",
-      "vaultId": "Wegweiser/Opti-Steer.md",
-      "cluster": "wegweiser"
-    },
-    {
-      "id": "RKW-RI",
-      "label": "RI",
-      "role": "RKW-Innovation",
-      "kind": "scout",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-RI.jpg",
-      "vaultId": "RKW-Scouts/RI.md",
-      "cluster": "rkw"
-    },
-    {
-      "id": "RKW-UC",
-      "label": "UC",
-      "role": "Uni-Campus",
-      "kind": "scout",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-UC.jpg",
-      "vaultId": "RKW-Scouts/UC.md",
-      "cluster": "rkw"
-    },
-    {
-      "id": "RKW-LLE",
-      "label": "LLE",
-      "role": "Live & Learn & Earn",
-      "kind": "scout",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-LLE.jpg",
-      "vaultId": "RKW-Scouts/LLE.md",
-      "cluster": "rkw"
-    },
-    {
-      "id": "RKW-SAL",
-      "label": "SAL",
-      "role": "Sales-Channels",
-      "kind": "scout",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-SAL.jpg",
-      "vaultId": "RKW-Scouts/SAL.md",
-      "cluster": "rkw"
-    },
-    {
-      "id": "RKW-ML",
-      "label": "ML",
-      "role": "MicroLiving",
-      "kind": "scout",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-ML.jpg",
-      "vaultId": "RKW-Scouts/ML.md",
-      "cluster": "rkw"
-    },
-    {
-      "id": "MT-AF",
-      "label": "AlphaFold",
-      "role": "MediTeam, technischer Rahmen",
-      "kind": "subagent",
-      "status": "schläft",
-      "avatar": "./avatars/avatar-mediteam.svg",
-      "vaultId": "MediTeam/AlphaFold.md",
-      "cluster": "mediteam"
+      "avatar": "./avatars/rosary2-wedelt-256.gif",
+      "vaultId": null,
+      "cluster": "watch",
+      "ebene": "Grok-Bot-Ebene"
     },
     {
       "id": "AF-KULT",
       "label": "AlphaFold-Kulturen",
-      "role": "TechBio-Subagent",
+      "role": "AlphaFold für Pflanzen, Böden, Enzyme sowie Investitionen und Förderungen; erhält Gesundheitsbausteine vom MediTeam AlphaFold",
+      "kind": "subagent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "Bio2.0-TechBio/AlphaFold-optimierte Kulturen Agent.md",
+      "cluster": "techbio",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GB-DOC",
+      "label": "DOC",
+      "role": "Health & Longevity; koordiniert das MediTeam (Rosary Health)",
+      "kind": "agent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "MediTeam/DOC.md",
+      "cluster": "mediteam",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "MT-ERN",
+      "label": "MediTeam Ernährung",
+      "role": "Ernährungs-Spezialist im MediTeam",
+      "kind": "subagent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "MediTeam/Ernaehrung.md",
+      "cluster": "mediteam",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "MT-BEW",
+      "label": "MediTeam Bewegung & Gelenke",
+      "role": "Spezialist für Bewegung und Gelenkgesundheit im MediTeam",
+      "kind": "subagent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "MediTeam/Bewegung-Gelenke.md",
+      "cluster": "mediteam",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "MT-SCHLAF",
+      "label": "MediTeam Schlaf",
+      "role": "Schlaf-Spezialist im MediTeam",
+      "kind": "subagent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "MediTeam/Schlaf.md",
+      "cluster": "mediteam",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "MT-AF",
+      "label": "MediTeam AlphaFold",
+      "role": "AlphaFold-DB-Strukturen, Colab-Notebooks, Bio-Siegel-F&E (Humanproteine/Enzyme, Kneipp-Bezug)",
+      "kind": "subagent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "MediTeam/AlphaFold.md",
+      "cluster": "mediteam",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GB-ARCHY",
+      "label": "ARCHY",
+      "role": "Bildungs- und Verkündigungsarbeit als Loops/Routinen; liefert historische Quellen und Bibeltexte (Logos); prüft Kursmaterial mit",
+      "kind": "bot",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "Koordination/ARCHY.md",
+      "cluster": "team",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GB-BUECHER",
+      "label": "Bücher-Scout",
+      "role": "Selbstlernender Agent: wöchentlicher Leseimpuls (mittwochs) und Buchvorschläge zur Freigabe durch Uwe",
+      "kind": "scout",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": "Koordination/Buecher-Scout.md",
+      "cluster": "team",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GB-FIDELIO",
+      "label": "Fidelio",
+      "role": "Barde im Philosophen-Hain: Musik, Liedtexte, Jingles; koordiniert Musik und Text für Clips",
+      "kind": "bot",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "Koordination/Fidelio.md",
+      "cluster": "team",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GB-MARVIN",
+      "label": "Marvin ROSARYX",
+      "role": "Raumfahrt-Robo-Bot (Haus ROSARYX): Spaceships, Risszeichnungen zu 3D/Web, Ceres-Kurs",
+      "kind": "bot",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": "Koordination/Marvin.md",
+      "cluster": "team",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "ESG",
+      "label": "ESG-Cockpit",
+      "role": "Taucht in der GPU-Aufteilung als eigener Verbraucher auf; ESG-Engine-Rechner wird von Regie/Regiedirektor umgesetzt",
+      "kind": "Agent (Ort offen)",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Sonstige (offen)",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GB-DATEN",
+      "label": "Daten-Scout",
+      "role": "Evidenz-/Datenprüfung und wöchentlicher Agent-Search-Bericht; am 07.12. durch SC-06 • Rosary2 · Watchdog abgelöst",
+      "kind": "scout",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": "Koordination/Daten-Scout.md",
+      "cluster": "team",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "HERMES-COS",
+      "label": "Hermes-CoS",
+      "role": "Früherer Chief of Staff im Hermes-Organigramm; am 07.12. durch den Grok Bot Chief of Staff ersetzt",
+      "kind": "ersetzter Agent",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Ersetzt (Archiv)",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "MT-EVI",
+      "label": "MediTeam Evidenzprüfer",
+      "role": "Evidenzprüfung für das MediTeam; am 30.11. durch Chief of Staff und SC-06 • Rosary2 · Watchdog ersetzt",
       "kind": "subagent",
       "status": "schläft",
-      "avatar": "./avatars/avatar-techbio.svg",
-      "vaultId": "Bio2.0-TechBio/AlphaFold-optimierte Kulturen Agent.md",
-      "cluster": "techbio"
+      "avatar": null,
+      "vaultId": "MediTeam/Evidenzpruefer.md",
+      "cluster": "mediteam",
+      "ebene": "Grok-Bot-Ebene"
+    },
+    {
+      "id": "GSM",
+      "label": "Hermes Multi-PC Sync Master",
+      "role": "GrokSyncMaster • GSM v4 (L3); oben mittig im Hermes-Organigramm, verbunden mit dem zentralen Cockpit. Ersetzt den bisherigen Sammelknoten „Hermes“",
+      "kind": "agent",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "hermes",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "WW-COCKPIT",
+      "label": "RKW-Cockpit",
+      "role": "Zentrales Cockpit der Hermes-Ebene = RKW-Cockpit (laut Uwe, 11:01: gehört mit Uwes Agenten zum Agentenschwarm der Hermes-Ebene). Verbunden mit Sync Master, Dirigenten (Bogen „Vault Loop“) und Pfeilen zu MAPS und WIKI. Im Cockpit laufen Regie als GB-REGIE und der Grok Regiedirektor als GB-RDIR (beide wach). Hermes läuft lokal auf Porzellanladen; Sync über Rosenkranz-PC, K2 und Porzellanladen. Wach/schläft: manuell durch Uwe oder automatisch",
+      "kind": "agent",
+      "status": "offen",
+      "avatar": "./avatars/avatar-cockpit.svg",
+      "vaultId": "Wegweiser/Cockpit.md",
+      "cluster": "wegweiser",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "EX-01",
+      "label": "EX-01",
+      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Excellenz",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Excellenzen (Vault • Self-Learning)",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "EX-02",
+      "label": "EX-02",
+      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Excellenz",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Excellenzen (Vault • Self-Learning)",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "EX-03",
+      "label": "EX-03",
+      "role": "Excellenz; Klarname folgt (organigramm.yaml auf K2); manuell gesetzt / kein Live-Heartbeat. Nur Heartbeat: schlafend, ohne PC; fehlt in der Organigramm-Liste (dort EX-01, EX-02, EX-04)",
+      "kind": "Excellenz",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Excellenzen (Vault • Self-Learning)",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "EX-04",
+      "label": "EX-04",
+      "role": "Excellenz (Vault • Self-Learning); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Excellenz",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Excellenzen (Vault • Self-Learning)",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "DIR-01",
+      "label": "DIR-01 • Conductor",
+      "role": "Eigener lokaler Hermes-Dirigent auf PC-1; nicht der Grok Regiedirektor, nicht Regie (geklärt 09.12.)",
+      "kind": "Dirigent",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Dirigenten",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "DIR-02",
+      "label": "DIR-02",
+      "role": "Zweiter Dirigent im Cockpit; schläft, kein Heartbeat (Regie/Regiedirektor, 09.12.); manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Dirigent",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Dirigenten",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "SC-01",
+      "label": "SC-01",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Scout",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Scouts",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "SC-02",
+      "label": "SC-02",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Scout",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Scouts",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "SC-03",
+      "label": "SC-03",
+      "role": "Scout im Cockpit; auf dem Screenshot ausgegraut; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Scout",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Scouts",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "SC-04",
+      "label": "SC-04",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Scout",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Scouts",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "SC-05",
+      "label": "SC-05",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Scout",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Scouts",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "SC-07",
+      "label": "SC-07",
+      "role": "Scout im Cockpit; laut Heartbeat auf PC-1, schlafend; manuell gesetzt / kein Live-Heartbeat; Klarname folgt (organigramm.yaml auf K2)",
+      "kind": "Scout",
+      "status": "schläft",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Scouts",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "MAPS",
+      "label": "MAPS (3 Knoten)",
+      "role": "Ziel von Pfeilen aus dem Cockpit; 3 Knoten, Einzelrollen offen",
+      "kind": "Sammelknoten",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Maps & Wiki",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "WIKI",
+      "label": "WIKI (2 Knoten)",
+      "role": "Ziel von Pfeilen aus dem Cockpit; 2 Knoten, Einzelrollen offen",
+      "kind": "Sammelknoten",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Maps & Wiki",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "LOOPS",
+      "label": "Self-Learning Loops / Auto-Improvement",
+      "role": "Ellipse „Self-Learning Loops / Auto-Improvement“; Legende: Vaults & Loops = Self-Improvement-Zyklen",
+      "kind": "Loop",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Self-Learning Loops",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "TRIG-M",
+      "label": "Manual Trigger",
+      "role": "User • Webhook; manuell durch Uwe: setzt die Agenten der Hermes-Ebene (darunter das RKW-Cockpit) wach oder schlafend",
+      "kind": "Trigger",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Trigger",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "TRIG-A",
+      "label": "Auto Trigger",
+      "role": "Cron • Events • Sensors; automatisch: setzt die Agenten der Hermes-Ebene (darunter das RKW-Cockpit) wach oder schlafend",
+      "kind": "Trigger",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Trigger",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "PC-1",
+      "label": "PC-1",
+      "role": "Rosenkranz-PC (laut Uwe, 09.12.); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
+      "kind": "PC",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Home Network • Multi-PC Sync",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "PC-2",
+      "label": "PC-2",
+      "role": "K2 (laut Uwe, 09.12.); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
+      "kind": "PC",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Home Network • Multi-PC Sync",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "PC-3",
+      "label": "PC-3",
+      "role": "Porzellanladen, Büro unten (laut Uwe, 09.12.); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync). Der AWAKE-Loop ist der PC-Heartbeat von PC-3 und läuft; er meldet nur den PC, nicht die Agenten (Uwe, 11:06)",
+      "kind": "PC",
+      "status": "wach",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Home Network • Multi-PC Sync",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "PC-4",
+      "label": "PC-4",
+      "role": "Zuordnung noch unbekannt (Uwe, 09.12.: „weiß ich gerade nicht“); Rechner im Heimnetz (Multi-PC Sync via grok-build-sync)",
+      "kind": "PC",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Home Network • Multi-PC Sync",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "GEMINI",
+      "label": "Google Gemini",
+      "role": "Google Gemini (gemini.google.com); dritter, geplanter Bereich neben Grok-Bot- und Hermes-Ebene",
+      "kind": "Plattform (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Google Gemini (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "GEM-NEON",
+      "label": "Gemini Neon",
+      "role": "Gemini-Modell",
+      "kind": "Gemini-Modell",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Google Gemini (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "GEM-CARBON",
+      "label": "Gemini Carbon",
+      "role": "Gemini-Modell",
+      "kind": "Gemini-Modell",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Google Gemini (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "GEM-HYDROGEN",
+      "label": "Gemini Hydrogen",
+      "role": "Gemini-Modell",
+      "kind": "Gemini-Modell",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Google Gemini (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "GEM-SWARM",
+      "label": "Gemini-Agentenschwarm (im Aufbau)",
+      "role": "Platzhalter für den geplanten Agentenschwarm; koordiniert vom Chief of Staff, meldet an den Grok Regiedirektor",
+      "kind": "Platzhalter",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-DIR",
+      "label": "Dirigent (Gemini-Schwarm)",
+      "role": "Schwarm-Agent: verteilt an Drehbuch-Lektor, Shot-Zerleger, Render-Läufer. Nicht DIR-01 (lokaler Hermes-Dirigent)",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-LEKT",
+      "label": "Drehbuch-Lektor",
+      "role": "Schwarm-Agent: Übergabe an Shot-Zerleger",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-SHOT",
+      "label": "Shot-Zerleger",
+      "role": "Schwarm-Agent: Übergabe an Action-Autor und Startbild-Schmied",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-RENDER",
+      "label": "Render-Läufer",
+      "role": "Schwarm-Agent: Übergabe an QC-Gutachter; nimmt Redo vom QC-Gutachter an. Einziger, der GPU braucht (Upscaling, Ton, Lip-Sync), auf Colab oder Kaggle",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-ACTION",
+      "label": "Action-Autor",
+      "role": "Schwarm-Agent: Übergabe an Regie (Imagine-Prompts) und Render-Läufer",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-START",
+      "label": "Startbild-Schmied",
+      "role": "Schwarm-Agent: Übergabe an Render-Läufer",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-QC",
+      "label": "QC-Gutachter",
+      "role": "Schwarm-Agent: Qualitätsprüfung (Stimmen von Fidelio); pass → Assembler, redo → Regie/Render-Läufer",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-ASM",
+      "label": "Assembler",
+      "role": "Schwarm-Agent: Übergabe an Grok Regiedirektor (Abnahme)",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-INTRO",
+      "label": "Intro-3D-Bauer",
+      "role": "Schwarm-Agent: Übergabe an Assembler",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "SW-SKILL",
+      "label": "Skill-Bibliothekar",
+      "role": "Schwarm-Agent: Übergabe an alle Schwarm-Agenten",
+      "kind": "Schwarm-Agent (geplant)",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Gemini-Agentenschwarm (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "RT-COLAB",
+      "label": "Colab Pro+ (G4)",
+      "role": "Laufzeit für den Gemini-Schwarm",
+      "kind": "Laufzeit/Repo",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Laufzeiten & Repo (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "RT-KAGGLE",
+      "label": "Kaggle (L4/A100)",
+      "role": "Laufzeit für den Gemini-Schwarm",
+      "kind": "Laufzeit/Repo",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Laufzeiten & Repo (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "RT-ANTI",
+      "label": "Antigravity",
+      "role": "Laufzeit/Werkzeug; Aufbau durch den Chief of Staff",
+      "kind": "Laufzeit/Repo",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Laufzeiten & Repo (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
+    },
+    {
+      "id": "VERCEL",
+      "label": "Vercel-App",
+      "role": "App, mit der SC-06 • Rosary2 · Watchdog arbeitet",
+      "kind": "App",
+      "status": "offen",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Anwendungen (Hermes-Ebene)",
+      "ebene": "Hermes-Ebene (lokal, ROSARY-ATLAS)"
+    },
+    {
+      "id": "RT-REPO",
+      "label": "Repo Rosary-mom/gemini-schwarm",
+      "role": "Repository des Gemini-Schwarms",
+      "kind": "Laufzeit/Repo",
+      "status": "geplant",
+      "avatar": null,
+      "vaultId": null,
+      "cluster": "Laufzeiten & Repo (geplant)",
+      "ebene": "Gemini-Bereich (geplant)"
     }
   ],
   "interactions": [
     {
+      "from": "UWE",
+      "to": "GB-RDIR",
+      "label": "Aufträge/Freigaben",
+      "kind": "link"
+    },
+    {
       "from": "GB-RDIR",
-      "to": "GB-FIDELIO",
-      "label": "Folge 1 v8 · Bild",
-      "kind": "handoff"
-    },
-    {
-      "from": "GB-FIDELIO",
-      "to": "GB-ARCHY",
-      "label": "Folge 1 v8 · Ton-Mix",
-      "kind": "handoff"
-    },
-    {
-      "from": "GB-ARCHY",
-      "to": "GB-RDIR",
-      "label": "Nachcheck v8b",
-      "kind": "handoff"
-    },
-    {
-      "from": "GB-REGIE",
-      "to": "GB-RDIR",
-      "label": "Übergabe",
-      "kind": "handoff"
-    },
-    {
-      "from": "SC-06",
       "to": "GB-REGIE",
-      "label": "Wachhund",
-      "kind": "watch"
+      "label": "Verteilung",
+      "kind": "link"
     },
     {
-      "from": "GB-DATEN",
-      "to": "M4",
-      "label": "Bericht",
-      "kind": "handoff"
+      "from": "UWE",
+      "to": "GB-MATHE",
+      "label": "direkt",
+      "kind": "link"
     },
     {
-      "from": "GB-REGIE",
-      "to": "GB-MARVIN",
-      "label": "Abstimmung",
-      "kind": "handoff"
+      "from": "UWE",
+      "to": "GB-DOC",
+      "label": "Health",
+      "kind": "link"
+    },
+    {
+      "from": "GB-RDIR",
+      "to": "GB-COS",
+      "label": "Routing",
+      "kind": "link"
+    },
+    {
+      "from": "GB-RDIR",
+      "to": "SC-06",
+      "label": "instruiert",
+      "kind": "link"
+    },
+    {
+      "from": "GB-RDIR",
+      "to": "AF-KULT",
+      "label": "neue Aufgaben",
+      "kind": "link"
     },
     {
       "from": "GB-REGIE",
       "to": "GB-FIDELIO",
-      "label": "Koordination",
+      "label": "Clips",
       "kind": "link"
     },
     {
       "from": "GB-REGIE",
       "to": "GB-ARCHY",
-      "label": "Koordination",
-      "kind": "link"
-    },
-    {
-      "from": "GB-REGIE",
-      "to": "GB-DATEN",
-      "label": "Koordination",
-      "kind": "link"
-    },
-    {
-      "from": "GB-REGIE",
-      "to": "GB-BUECHER",
-      "label": "Koordination",
-      "kind": "link"
-    },
-    {
-      "from": "GB-RDIR",
-      "to": "GB-DOC",
-      "label": "Abstimmung",
+      "label": "(offen)",
       "kind": "link"
     },
     {
       "from": "GB-DOC",
       "to": "MT-ERN",
-      "label": "MediTeam",
+      "label": "",
       "kind": "link"
     },
     {
       "from": "GB-DOC",
       "to": "MT-BEW",
-      "label": "MediTeam",
+      "label": "",
       "kind": "link"
     },
     {
       "from": "GB-DOC",
       "to": "MT-SCHLAF",
-      "label": "MediTeam",
+      "label": "",
       "kind": "link"
     },
     {
       "from": "GB-DOC",
-      "to": "MT-EVI",
-      "label": "MediTeam",
+      "to": "MT-AF",
+      "label": "",
+      "kind": "link"
+    },
+    {
+      "from": "GB-REGIE",
+      "to": "GB-RDIR",
+      "label": "Abstimmung",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-DOC",
+      "to": "GB-RDIR",
+      "label": "Prüfanfragen",
+      "kind": "handoff"
+    },
+    {
+      "from": "MT-AF",
+      "to": "AF-KULT",
+      "label": "Gesundheitsbausteine",
+      "kind": "handoff"
+    },
+    {
+      "from": "SC-06",
+      "to": "GB-MATHE",
+      "label": "Funde/Prüfergebnisse",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-MATHE",
+      "to": "SC-06",
+      "label": "Prüfaufträge",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-MATHE",
+      "to": "SC-06",
+      "label": "koordiniert",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-MATHE",
+      "to": "GB-REGIE",
+      "label": "Inhalte für Produkte",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-MATHE",
+      "to": "GB-MARVIN",
+      "label": "Kurskorrekturen",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-ARCHY",
+      "to": "GB-REGIE",
+      "label": "Quellen/Bibeltexte",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-FIDELIO",
+      "to": "GB-REGIE",
+      "label": "Musik/Texte",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-FIDELIO",
+      "to": "GB-ARCHY",
+      "label": "Kursprüfung",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-COS",
+      "to": "UWE",
+      "label": "Entwurf/Wochenbericht",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-COS",
+      "to": "GB-REGIE",
+      "label": "Organigramm-App (offen)",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-REGIE",
+      "to": "GB-COS",
+      "label": "Agent-Search-Rolle",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-BUECHER",
+      "to": "UWE",
+      "label": "Leseimpuls zur Freigabe",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-REGIE",
+      "to": "ESG",
+      "label": "ESG-Rechner",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-DATEN",
+      "to": "SC-06",
+      "label": "ersetzt durch",
+      "kind": "link"
+    },
+    {
+      "from": "HERMES-COS",
+      "to": "GB-COS",
+      "label": "ersetzt durch",
+      "kind": "link"
+    },
+    {
+      "from": "MT-EVI",
+      "to": "SC-06",
+      "label": "ersetzt durch",
+      "kind": "link"
+    },
+    {
+      "from": "MT-EVI",
+      "to": "GB-COS",
+      "label": "ersetzt durch",
+      "kind": "link"
+    },
+    {
+      "from": "GSM",
+      "to": "WW-COCKPIT",
+      "label": "verbunden",
+      "kind": "link"
+    },
+    {
+      "from": "DIR-01",
+      "to": "WW-COCKPIT",
+      "label": "Vault Loop",
+      "kind": "loop"
+    },
+    {
+      "from": "DIR-01",
+      "to": "PC-1",
+      "label": "auf PC-1",
+      "kind": "link"
+    },
+    {
+      "from": "DIR-02",
+      "to": "WW-COCKPIT",
+      "label": "Vault Loop",
+      "kind": "loop"
+    },
+    {
+      "from": "WW-COCKPIT",
+      "to": "MAPS",
+      "label": "",
       "kind": "link"
     },
     {
       "from": "WW-COCKPIT",
-      "to": "WW-DSCHUNGEL",
-      "label": "Wegweiser",
-      "kind": "handoff"
-    },
-    {
-      "from": "WW-DSCHUNGEL",
-      "to": "WW-BALOO",
-      "label": "Führung",
-      "kind": "handoff"
-    },
-    {
-      "from": "WW-DSCHUNGEL",
-      "to": "WW-MOGLI",
-      "label": "Navigation",
-      "kind": "handoff"
-    },
-    {
-      "from": "WW-DSCHUNGEL",
-      "to": "WW-MONIE",
-      "label": "Handel",
-      "kind": "handoff"
-    },
-    {
-      "from": "WW-DSCHUNGEL",
-      "to": "WW-EDU",
-      "label": "Bildung",
-      "kind": "handoff"
-    },
-    {
-      "from": "WW-DSCHUNGEL",
-      "to": "WW-OPTI",
-      "label": "Steuerung",
-      "kind": "handoff"
-    },
-    {
-      "from": "WW-COCKPIT",
-      "to": "RKW-RI",
-      "label": "Scout-Netz",
+      "to": "WIKI",
+      "label": "",
       "kind": "link"
     },
     {
-      "from": "WW-COCKPIT",
-      "to": "RKW-UC",
-      "label": "Scout-Netz",
+      "from": "TRIG-M",
+      "to": "WW-COCKPIT",
+      "label": "manuell (Uwe)",
       "kind": "link"
     },
     {
-      "from": "WW-COCKPIT",
-      "to": "RKW-LLE",
-      "label": "Scout-Netz",
+      "from": "TRIG-M",
+      "to": "EX-01",
+      "label": "manuell (Uwe)",
       "kind": "link"
     },
     {
-      "from": "WW-COCKPIT",
-      "to": "RKW-SAL",
-      "label": "Scout-Netz",
+      "from": "TRIG-M",
+      "to": "EX-02",
+      "label": "manuell (Uwe)",
       "kind": "link"
     },
     {
-      "from": "WW-COCKPIT",
-      "to": "RKW-ML",
-      "label": "Scout-Netz",
+      "from": "TRIG-M",
+      "to": "EX-03",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "EX-04",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "DIR-01",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "DIR-02",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "SC-01",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "SC-02",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "SC-03",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "SC-04",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "SC-05",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "SC-06",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-M",
+      "to": "SC-07",
+      "label": "manuell (Uwe)",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "WW-COCKPIT",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "EX-01",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "EX-02",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "EX-03",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "EX-04",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "DIR-01",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "DIR-02",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "SC-01",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "SC-02",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "SC-03",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "SC-04",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "SC-05",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "SC-06",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "TRIG-A",
+      "to": "SC-07",
+      "label": "automatisch",
+      "kind": "link"
+    },
+    {
+      "from": "SC-06",
+      "to": "GB-MATHE",
+      "label": "Zusammenarbeit",
+      "kind": "link"
+    },
+    {
+      "from": "SC-06",
+      "to": "VERCEL",
+      "label": "arbeitet mit",
+      "kind": "link"
+    },
+    {
+      "from": "GB-BUECHER",
+      "to": "GB-ARCHY",
+      "label": "Zusammenarbeit (geplant)",
       "kind": "link"
     },
     {
       "from": "GB-REGIE",
       "to": "WW-COCKPIT",
-      "label": "Abstimmung",
+      "label": "Abstimmung (Atlas 26.11., offen)",
       "kind": "link"
+    },
+    {
+      "from": "UWE",
+      "to": "GEMINI",
+      "label": "geplant",
+      "kind": "link"
+    },
+    {
+      "from": "GB-COS",
+      "to": "GEM-SWARM",
+      "label": "Aufbau Gemini-Schwärme",
+      "kind": "link"
+    },
+    {
+      "from": "GEM-SWARM",
+      "to": "GB-RDIR",
+      "label": "meldet",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-DIR",
+      "to": "SW-LEKT",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-DIR",
+      "to": "SW-SHOT",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-DIR",
+      "to": "SW-RENDER",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-LEKT",
+      "to": "SW-SHOT",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SHOT",
+      "to": "SW-ACTION",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SHOT",
+      "to": "SW-START",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-ACTION",
+      "to": "GB-REGIE",
+      "label": "Imagine-Prompts",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-ACTION",
+      "to": "SW-RENDER",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-START",
+      "to": "SW-RENDER",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-RENDER",
+      "to": "SW-QC",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-FIDELIO",
+      "to": "SW-QC",
+      "label": "Stimmen",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-QC",
+      "to": "SW-ASM",
+      "label": "pass",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-QC",
+      "to": "GB-REGIE",
+      "label": "redo",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-QC",
+      "to": "SW-RENDER",
+      "label": "redo",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-INTRO",
+      "to": "SW-ASM",
+      "label": "",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-ASM",
+      "to": "GB-RDIR",
+      "label": "Abnahme",
+      "kind": "handoff"
+    },
+    {
+      "from": "GB-RDIR",
+      "to": "UWE",
+      "label": "Freigabe",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-DIR",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-LEKT",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-SHOT",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-RENDER",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-ACTION",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-START",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-QC",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-ASM",
+      "label": "Skill",
+      "kind": "handoff"
+    },
+    {
+      "from": "SW-SKILL",
+      "to": "SW-INTRO",
+      "label": "Skill",
+      "kind": "handoff"
     }
   ]
 }
