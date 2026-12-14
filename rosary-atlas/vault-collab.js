@@ -17,6 +17,12 @@
   ];
   var COLS = 4;
   var VIEW_W = 1080;
+  // Feste Pixelgeschwindigkeit (nicht mehr Bruchteil der Linienlaenge pro ms):
+  // 65 px/s fuer Uebergaben und Overlay, 45 px/s (Faktor 0,7) fuer "watch".
+  var SPEED_PX = 65;
+  var SPEED_WATCH_FACTOR = 0.7;
+  var paused = false;
+  var hoverBound = false;
   var reduced = false;
   try {
     reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -615,7 +621,7 @@
         particles.push({
           key: key,
           t: (i * 0.17) % 1,
-          speed: ix.kind === "watch" ? 0.00028 : 0.00042,
+          speedPx: ix.kind === "watch" ? SPEED_PX * SPEED_WATCH_FACTOR : SPEED_PX,
           img: img,
           ring: ring,
           href: href
@@ -844,6 +850,11 @@
       lastTs = ts;
       return;
     }
+    if (paused) {
+      raf = requestAnimationFrame(tick);
+      lastTs = ts;
+      return;
+    }
     var dt = lastTs ? Math.min(48, ts - lastTs) : 16;
     lastTs = ts;
     particles.forEach(function (p) {
@@ -852,7 +863,7 @@
       var len = 0;
       try { len = path.getTotalLength(); } catch (e) { return; }
       if (!len) return;
-      p.t = (p.t + dt * p.speed) % 1;
+      p.t = (p.t + dt * p.speedPx / 1000 / len) % 1;
       var pt = path.getPointAtLength(p.t * len);
       if (p.img) {
         p.img.setAttribute("x", pt.x - 11);
@@ -867,8 +878,20 @@
     raf = requestAnimationFrame(tick);
   }
 
+  function bindHoverPause() {
+    if (hoverBound) return;
+    hoverBound = true;
+    ["collab-root", "vg-stage", "vg-canvas", "vg-graph"].forEach(function (id) {
+      var node = document.getElementById(id);
+      if (!node) return;
+      node.addEventListener("pointerenter", function () { paused = true; });
+      node.addEventListener("pointerleave", function () { paused = false; });
+    });
+  }
+
   function startAnim() {
     if (reduced || running) return;
+    bindHoverPause();
     running = true;
     lastTs = 0;
     raf = requestAnimationFrame(tick);
@@ -942,7 +965,7 @@
       var img = el("image", { href: avatarOf(a), width: 20, height: 20 }, svg);
       overlayState.items.push({
         path: path, img: img, s: sid, t: tid, tpos: (i * 0.2) % 1,
-        speed: 0.0004, href: avatarOf(a)
+        speedPx: SPEED_PX, href: avatarOf(a)
       });
     });
   }
@@ -968,10 +991,10 @@
       it.img.setAttribute("opacity", "0.95");
       var d = pathD(a.x, a.y, b.x, b.y);
       it.path.setAttribute("d", d);
-      it.tpos = (it.tpos + dt * it.speed) % 1;
       try {
         var len = it.path.getTotalLength();
         if (!len) return;
+        it.tpos = (it.tpos + dt * it.speedPx / 1000 / len) % 1;
         var pt = it.path.getPointAtLength(it.tpos * len);
         it.img.setAttribute("x", pt.x - 10);
         it.img.setAttribute("y", pt.y - 10);
