@@ -61,13 +61,13 @@
     },
     {
       "id": "SC-06",
-      "label": "SC-06 • Rosary2 · Watchdog",
-      "role": "Watchdog, befördert am 09.12. (neue Skills). Im Organigramm vom 09.11. stand „Sicherheitsstelle“. Ein Knoten für SC-06 und Rosary2 (Entscheidung Uwe, 09.12.); Rechner: PC-3 (Porzellanladen) laut SC-06-Heartbeat-Daten, wach, mit Heartbeat. Arbeitet mit der Vercel-App und besonders mit Mathe-Prof. Bisher: Wachhund/Prüfer: Prüfaufträge, Evidenz- und Sicherheitsprüfungen, Internet-Scans nach neuen Ansätzen; ersetzt Daten-Scout; arbeitet eng mit Mathe-Prof",
+      "label": "SC-06 • Rosary2 · Leitung Sicherheit & Wachhund",
+      "role": "Leitung Sicherheit & Wachhund (befördert von Uwe am 21.12.2026, entlastet den Mathe-Prof; eigene Leitungsrolle direkt unter Uwe). Aufgaben bleiben: Verifier (Prüfaufträge, Belege, Zitattreue), Sicherheitschecks (Ablaufdaten, Sicherheitswarnungen) und Routinen-Wachhund. Ein Knoten für SC-06 und Rosary2; Rechner PC-3, wach, mit Heartbeat. Arbeitet weiter eng mit Mathe-Prof und der Vercel-App.",
       "kind": "scout",
       "status": "wach",
       "avatar": "./avatars/rosary2-wedelt-256.gif",
       "vaultId": null,
-      "cluster": "watch",
+      "cluster": "leitung",
       "ebene": "Grok-Bot-Ebene"
     },
     {
@@ -194,7 +194,7 @@
     {
       "id": "GB-DATEN",
       "label": "Daten-Scout",
-      "role": "Evidenz-/Datenprüfung und wöchentlicher Agent-Search-Bericht; am 07.12. durch SC-06 • Rosary2 · Watchdog abgelöst",
+      "role": "Evidenz-/Datenprüfung und wöchentlicher Agent-Search-Bericht; am 07.12. durch SC-06 • Rosary2 · Leitung Sicherheit & Wachhund abgelöst",
       "kind": "scout",
       "status": "schläft",
       "avatar": null,
@@ -216,7 +216,7 @@
     {
       "id": "MT-EVI",
       "label": "MediTeam Evidenzprüfer",
-      "role": "Evidenzprüfung für das MediTeam; am 30.11. durch Chief of Staff und SC-06 • Rosary2 · Watchdog ersetzt",
+      "role": "Evidenzprüfung für das MediTeam; am 30.11. durch Chief of Staff und SC-06 • Rosary2 · Leitung Sicherheit & Wachhund ersetzt",
       "kind": "subagent",
       "status": "schläft",
       "avatar": null,
@@ -678,7 +678,7 @@
     {
       "id": "VERCEL",
       "label": "Vercel-App",
-      "role": "App, mit der SC-06 • Rosary2 · Watchdog arbeitet",
+      "role": "App, mit der SC-06 • Rosary2 · Leitung Sicherheit & Wachhund arbeitet",
       "kind": "App",
       "status": "offen",
       "avatar": null,
@@ -732,7 +732,7 @@
     {
       "from": "GB-RDIR",
       "to": "SC-06",
-      "label": "instruiert",
+      "label": "Abstimmung",
       "kind": "link"
     },
     {
@@ -1298,6 +1298,12 @@
       "to": "SW-INTRO",
       "label": "Skill",
       "kind": "handoff"
+    },
+    {
+      "from": "UWE",
+      "to": "SC-06",
+      "label": "Leitung Sicherheit (21.12.)",
+      "kind": "link"
     }
   ]
 }
