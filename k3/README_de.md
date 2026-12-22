@@ -45,3 +45,6 @@ LLM wurde im Test **gestubbt** (`SKIP_LLM=1`). Ergebnis: `PROTOCOL LOCK ACTIVE`,
 ## Regeln
 Keine privaten Daten, keine API-Keys im Notebook.  
 ITC-Metrik: UNFCCC Momentum for Change Lighthouse, Reg.-Nr. **A-6855949784** (dokumentiert).
+
+## LOGOS-Cockpit
+Quelle: [`LOGOS_Cockpit.ipynb`](./LOGOS_Cockpit.ipynb). Optionaler Drive-Cache für HF-Modelle, wählbare Embeddings (`bge-m3` / e5) und Katalog-Belegprüfer **nur Metadaten** (Titel/Autor/Jahr/ISBN/DOI; keine Volltexte, keine Download-Pfade). Headless: `COCKPIT_HEADLESS=1 SKIP_LLM=1`.
